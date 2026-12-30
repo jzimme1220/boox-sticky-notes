@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Boox Sticky Notes</string>
+    <string name="home_title">STICKY NOTES</string>
+    <string name="btn_new_note">+ NEW STICKY NOTE</string>
+    <string name="btn_settings">SETTINGS</string>
+    <string name="empty_notes_message">No sticky notes yet.\nTap "+ NEW STICKY NOTE" to jot down a customer task.</string>
+    <string name="config_banner_missing_email">Email delivery not configured yet. Tap SETTINGS to add SMTP credentials.</string>
+
+    <string name="btn_back">BACK</string>
+    <string name="btn_pen">PEN</string>
+    <string name="btn_eraser">ERASER</string>
+    <string name="btn_undo">UNDO</string>
+    <string name="btn_clear">CLEAR</string>
+    <string name="btn_stylus_only">STYLUS ONLY</string>
+    <string name="btn_done">DONE</string>
+
+    <string name="settings_title">SETTINGS</string>
+    <string name="btn_save">SAVE</string>
+    <string name="btn_send_test_email">SEND TEST EMAIL</string>
+    <string name="btn_download_ocr_model">DOWNLOAD OCR MODEL</string>
+</resources>

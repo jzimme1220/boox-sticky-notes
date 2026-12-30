@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/eink_white"
+    android:orientation="vertical">
+
+    <!-- Top Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_eink_button_outline"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="14dp"
+            android:text="@string/btn_back"
+            android:textColor="@color/eink_black"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:letterSpacing="0.06"
+            android:text="@string/settings_title"
+            android:textColor="@color/eink_black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnSave"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_eink_button_solid"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingHorizontal="20dp"
+            android:text="@string/btn_save"
+            android:textColor="@color/eink_white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@color/eink_black" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- SECTION 1: EMAIL DELIVERY (SMTP) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="EMAIL DELIVERY (SMTP)"
+                android:textColor="@color/eink_black"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="For Gmail, use smtp.gmail.com, port 587 (STARTTLS), and a Google App Password."
+                android:textColor="@color/eink_gray_text"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Recipient Email (To)"
+                android:textColor="@color/eink_black"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etRecipientEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_eink_input"
+                android:hint="tasks@yourcompany.com"
+                android:inputType="textEmailAddress"
+                android:singleLine="true"
+                android:textColor="@color/eink_black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Sender Email (From — optional, defaults to SMTP Username)"
+                android:textColor="@color/eink_black"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etSenderEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_eink_input"
+                android:hint="you@gmail.com"
+                android:inputType="textEmailAddress"
+                android:singleLine="true"
+                android:textColor="@color/eink_black" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="SMTP Host"
+                        android:textColor="@color/eink_black"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etSmtpHost"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_eink_input"
+                        android:hint="smtp.gmail.com"
+                        android:inputType="textUri"
+                        android:singleLine="true"
+                        android:textColor="@color/eink_black" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="10dp"
+                    android:layout_height="1dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Port"
+                        android:textColor="@color/eink_black"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etSmtpPort"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_eink_input"
+                        android:hint="587"
+                        android:inputType="number"
+                        android:singleLine="true"
+                        android:textColor="@color/eink_black" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Connection Security"
+                android:textColor="@color/eink_black"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgSecurityMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbStartTls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="STARTTLS (587)"
+                    android:textColor="@color/eink_black" />
+
+                <RadioButton
+                    android:id="@+id/rbSslTls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:text="SSL/TLS (465)"
+                    android:textColor="@color/eink_black" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="SMTP Username"
+                android:textColor="@color/eink_black"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etSmtpUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_eink_input"
+                android:hint="you@gmail.com"
+                android:inputType="textEmailAddress"
+                android:singleLine="true"
+                android:textColor="@color/eink_black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="SMTP Password / App Password (stored encrypted)"
+                android:textColor="@color/eink_black"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etSmtpPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_eink_input"
+                android:hint="xxxx xxxx xxxx xxxx"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:textColor="@color/eink_black" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Email Subject Prefix"
+                android:textColor="@color/eink_black"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etSubjectPrefix"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_eink_input"
+                android:hint="[Sticky Note]"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/eink_black" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnTestEmail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_eink_button_outline"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/btn_send_test_email"
+                    android:textColor="@color/eink_black"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvEmailTestStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:textColor="@color/eink_black"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginVertical="20dp"
+                android:background="@color/eink_black" />
+
+            <!-- SECTION 2: ON-DEVICE HANDWRITING OCR -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="HANDWRITING OCR (FREE ON-DEVICE ML KIT)"
+                android:textColor="@color/eink_black"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Uses Google ML Kit Digital Ink Recognition directly on your stylus strokes. No API key required; works 100% offline once downloaded (~20 MB)."
+                android:textColor="@color/eink_gray_text"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="OCR Language Tag (BCP-47, e.g. en-US, de-DE, fr-FR)"
+                android:textColor="@color/eink_black"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etOcrLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_eink_input"
+                android:hint="en-US"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="@color/eink_black" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnDownloadOcrModel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_eink_button_outline"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/btn_download_ocr_model"
+                    android:textColor="@color/eink_black"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvOcrModelStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:textColor="@color/eink_black"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginVertical="20dp"
+                android:background="@color/eink_black" />
+
+            <!-- SECTION 3: BOOX STYLUS & DISPLAY -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="BOOX STYLUS &amp; E-INK"
+                android:textColor="@color/eink_black"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbStylusOnlyDefault"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Enable Stylus-Only mode (palm rejection) by default"
+                android:textColor="@color/eink_black"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvInkBackendInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/eink_surface_subtle"
+                android:padding="10dp"
+                android:textColor="@color/eink_black"
+                android:textSize="13sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="24dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

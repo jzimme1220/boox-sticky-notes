@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pure high-contrast monochrome palette optimized for e-ink displays -->
+    <color name="eink_white">#FFFFFF</color>
+    <color name="eink_black">#000000</color>
+    <color name="eink_surface_subtle">#F2F2F2</color>
+    <color name="eink_gray_text">#4A4A4A</color>
+    <color name="eink_border">#000000</color>
+    <color name="eink_divider">#CCCCCC</color>
+</resources>
