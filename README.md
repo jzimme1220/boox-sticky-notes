@@ -39,8 +39,8 @@ Because the canvas records raw stylus vector strokes `(x, y, timestamp)` per fie
 
 1. **Open in Android Studio** (Android Studio 2026.2+ with JDK 17+ and Android SDK 37 installed).
    - Open the `boox-sticky-notes` folder directly. Android Studio will sync Gradle 9.6 and AGP 9.5 automatically.
-2. **Install on your BOOX Tablet**:
-   - Enable USB Debugging on your BOOX device (Settings → System Settings → Developer Options) or build a debug APK (`Build → Build Bundle(s) / APK(s) → Build APK(s)`) and sideload `app-debug.apk`.
+2. **Build the APK** (via Android Studio **Build → Build Bundle(s) / APK(s) → Build APK(s)** or `./gradlew assembleDebug`):
+   - Output APK path: `app/build/outputs/apk/debug/app-debug.apk`.
 3. **Configure Email & OCR in Settings**:
    - Tap **SETTINGS** on the home screen.
    - Enter your **Recipient Email**, **SMTP Host**, **Port**, **Username**, and **App Password**:
@@ -52,3 +52,32 @@ Because the canvas records raw stylus vector strokes `(x, y, timestamp)` per fie
 4. **(Optional) Enable Native Onyx BOOX Hardware EPD Mode**:
    - Uncomment the Onyx Maven repository in `settings.gradle.kts` and the `onyxsdk-pen` / `onyxsdk-device` dependencies in `app/build.gradle.kts`.
    - `EInkPenBridgeFactory` detects the SDK automatically at runtime via `BooxReflectionPenBridge`.
+
+## Sideloading onto a BOOX Tablet
+
+After building `app/build/outputs/apk/debug/app-debug.apk`, install it onto your BOOX tablet using any of these three methods:
+
+### Option 1 — BOOXDrop *(Wireless, No Cable Needed)*
+1. Connect your computer and BOOX tablet to the same Wi-Fi network.
+2. Open the built-in **BOOXDrop** app on the BOOX tablet and note the local URL (e.g., `http://192.168.x.x:8080`).
+3. Open that URL in your computer's browser, go to **Apps** (or **Storage → Download**), and drag-and-drop `app-debug.apk`.
+4. On the BOOX tablet, tap `app-debug.apk` in **Storage → Download** → **Install** (enable **Allow from this source** if prompted).
+
+### Option 2 — USB-C File Copy *(No Developer Options Needed)*
+1. Connect the BOOX tablet to your computer via USB-C (choose **File Transfer / MTP** on the tablet if prompted).
+2. Copy `app-debug.apk` into the tablet's `Download` folder.
+3. On the BOOX tablet, open **Storage → Download**, tap `app-debug.apk`, and tap **Install**.
+
+### Option 3 — Direct Install via USB Debugging (`adb` / Android Studio)
+1. On the BOOX tablet, enable **USB Debugging** (**Settings → System Settings → USB Debugging**, or tap **Build Number** 7 times in **About** to unlock Developer Options).
+2. Connect via USB-C and approve the **Allow USB debugging** prompt on the tablet.
+3. Select your BOOX tablet in Android Studio and click **Run (`▶`)**, or install via CLI:
+   ```powershell
+   adb install -r app/build/outputs/apk/debug/app-debug.apk
+   ```
+
+### Recommended BOOX E-Ink Settings After Installing
+- Long-press the **Boox Sticky Notes** icon on your BOOX home screen → **Optimize** (E-Ink Center):
+  - Set refresh mode to **Speed** (fastest stylus response) or **Normal / Regal** (crispest ink).
+  - Leave **Dark Color Enhancement / Background Whitening** off—the app already renders pure `#000000` ink on `#FFFFFF`.
+- Open **SETTINGS** inside the app and enable **Stylus-Only mode (palm rejection) by default**.
